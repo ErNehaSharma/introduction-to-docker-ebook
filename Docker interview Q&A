@@ -1,0 +1,106 @@
+🐳 Docker Interview Questions & Answers Cheat Sheet
+Basic
+
+Docker? → Platform to package apps into containers.
+
+Docker vs VM? → Containers share OS kernel; VMs run full OS.
+
+Image vs Container? → Image = blueprint; Container = running instance.
+
+Architecture? → Client, Docker Daemon, Images, Containers, Registries.
+
+Docker Hub? → Public registry for images.
+
+Install? → Package manager (apt, yum, brew) or Docker Desktop.
+
+run vs start? → run creates & starts; start restarts existing.
+
+List containers? → docker ps.
+
+Stop/remove container? → docker stop <id> / docker rm <id>.
+
+ps vs ps -a? → Running only / all (including stopped).
+
+Volumes? → Persist data outside container lifecycle.
+
+Copy file? → docker cp host.txt <container>:/path/.
+
+Dockerfile? → Script with instructions to build an image.
+
+CMD vs ENTRYPOINT? → CMD = default args; ENTRYPOINT = main command.
+
+Build image? → docker build -t name:tag ..
+
+Intermediate
+
+Image vs Container? → Image is static; Container is running.
+
+Logs? → docker logs <container>.
+
+Access shell? → docker exec -it <container> bash.
+
+exec vs attach? → exec runs new process; attach connects to main.
+
+Networking modes? → Bridge (default), Host, None, Overlay.
+
+Expose port? → docker run -p 8080:80.
+
+EXPOSE vs -p? → EXPOSE = doc in image; -p = actual publish.
+
+Multi-stage build? → Optimize builds by copying only needed artifacts.
+
+Reduce image size? → Use slim base, .dockerignore, multi-stage.
+
+Compose up vs run? → up starts services; run runs one-off.
+
+Auto restart? → --restart always.
+
+.dockerignore? → Ignore files during build.
+
+COPY vs ADD? → COPY = local only; ADD = also supports remote/tar.
+
+Env vars? → docker exec env or docker inspect.
+
+Set env vars? → -e VAR=value or ENV in Dockerfile.
+
+--rm flag? → Auto-remove container after exit.
+
+Connect containers? → User-defined network, docker network connect.
+
+Labels? → Metadata in key=value format.
+
+Update container w/o downtime? → Rolling update via Swarm/K8s.
+
+Persist data? → Volumes or bind mounts.
+
+Advanced
+
+Swarm? → Docker’s native orchestration (manager + workers).
+
+Swarm vs K8s? → Swarm = simpler, less powerful; K8s = complex, feature-rich.
+
+Scale containers? → docker-compose scale / Swarm replicas.
+
+Overlay network? → Multi-host communication across Swarm.
+
+Service? → Defines desired state of containers in Swarm.
+
+Service discovery? → Built-in DNS in Swarm/K8s.
+
+Stack? → Deploy multiple services via YAML in Swarm.
+
+Secure containers? → Least privilege, scan images, use namespaces.
+
+Scan vulnerabilities? → docker scan <image>.
+
+Stateful vs Stateless? → Stateful = keeps data; Stateless = no persistence.
+
+Monitor containers? → docker stats, Prometheus, Grafana.
+
+cgroups & namespaces? → Linux features for resource isolation & process isolation.
+
+Troubleshoot container? → logs, inspect, exec inside.
+
+stop vs kill? → stop = graceful (SIGTERM); kill = force (SIGKILL).
+
+Cleanup? → docker system prune.
